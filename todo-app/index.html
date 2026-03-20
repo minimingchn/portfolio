@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项 - Todo App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .todo-item {
+      transition: all 0.3s ease;
+    }
+    .todo-item:hover {
+      transform: translateX(4px);
+    }
+    .completed .todo-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-purple-500 to-indigo-600 min-h-screen py-8">
+  <div class="container mx-auto px-4 max-w-2xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-white mb-2">📝 待办事项</h1>
+      <p class="text-white text-opacity-80">高效管理你的任务</p>
+      <a href="../personal-website/index.html" class="inline-block mt-4 text-white text-opacity-80 hover:text-white text-sm underline">
+        ← 返回首页
+      </a>
+    </div>
+
+    <!-- Add Todo -->
+    <div class="bg-white rounded-xl shadow-2xl p-6 mb-6">
+      <div class="flex gap-3">
+        <input 
+          type="text" 
+          id="todoInput" 
+          class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition"
+          placeholder="添加新任务..."
+          onkeypress="if(event.key==='Enter') addTodo()"
+        />
+        <button 
+          onclick="addTodo()"
+          class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition font-semibold"
+        >
+          添加
+        </button>
+      </div>
+      <div class="flex gap-2 mt-3">
+        <select id="categorySelect" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-purple-500">
+          <option value="work">💼 工作</option>
+          <option value="personal">🏠 个人</option>
+          <option value="shopping">🛒 购物</option>
+          <option value="health">💪 健康</option>
+          <option value="other">📌 其他</option>
+        </select>
+        <select id="prioritySelect" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-purple-500">
+          <option value="low">⚪ 低优先级</option>
+          <option value="medium" selected>🟡 中优先级</option>
+          <option value="high">🔴 高优先级</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="bg-white bg-opacity-20 backdrop-blur rounded-lg p-4 text-center text-white">
+        <div class="text-2xl font-bold" id="totalCount">0</div>
+        <div class="text-sm opacity-80">总任务</div>
+      </div>
+      <div class="bg-white bg-opacity-20 backdrop-blur rounded-lg p-4 text-center text-white">
+        <div class="text-2xl font-bold" id="activeCount">0</div>
+        <div class="text-sm opacity-80">进行中</div>
+      </div>
+      <div class="bg-white bg-opacity-20 backdrop-blur rounded-lg p-4 text-center text-white">
+        <div class="text-2xl font-bold" id="completedCount">0</div>
+        <div class="text-sm opacity-80">已完成</div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="bg-white rounded-xl shadow-2xl p-4 mb-6">
+      <div class="flex justify-center gap-2">
+        <button onclick="filterTodos('all')" id="filterAll" class="px-4 py-2 rounded-lg bg-purple-600 text-white font-medium transition">
+          全部
+        </button>
+        <button onclick="filterTodos('active')" id="filterActive" class="px-4 py-2 rounded-lg hover:bg-gray-100 font-medium transition">
+          进行中
+        </button>
+        <button onclick="filterTodos('completed')" id="filterCompleted" class="px-4 py-2 rounded-lg hover:bg-gray-100 font-medium transition">
+          已完成
+        </button>
+      </div>
+    </div>
+
+    <!-- Todo List -->
+    <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+      <div id="todoList" class="divide-y divide-gray-100">
+        <!-- Todo items will be rendered here -->
+      </div>
+      <div id="emptyState" class="p-12 text-center">
+        <div class="text-6xl mb-4">🎉</div>
+        <p class="text-gray-500">还没有任务，添加一个开始吧！</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-6 text-center">
+      <button 
+        onclick="clearCompleted()"
+        class="text-white text-opacity-80 hover:text-white text-sm underline"
+      >
+        清除已完成任务
+      </button>
+    </div>
+
+    <!-- Tech Stack Badge -->
+    <div class="mt-8 text-center text-white text-opacity-60 text-xs">
+      <p>技术栈：Vanilla JavaScript + LocalStorage + Tailwind CSS</p>
+      <p>© 2026 全栈开发者作品</p>
+    </div>
+  </div>
+
+  <script>
+    // Data structure
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+    let currentFilter = 'all';
+
+    // Category icons and colors
+    const categories = {
+      work: { icon: '💼', color: 'bg-blue-100 text-blue-700' },
+      personal: { icon: '🏠', color: 'bg-green-100 text-green-700' },
+      shopping: { icon: '🛒', color: 'bg-yellow-100 text-yellow-700' },
+      health: { icon: '💪', color: 'bg-red-100 text-red-700' },
+      other: { icon: '📌', color: 'bg-gray-100 text-gray-700' }
+    };
+
+    const priorities = {
+      low: { icon: '⚪', label: '低' },
+      medium: { icon: '🟡', label: '中' },
+      high: { icon: '🔴', label: '高' }
+    };
+
+    // Save to localStorage
+    function saveTodos() {
+      localStorage.setItem('todos', JSON.stringify(todos));
+      updateStats();
+    }
+
+    // Generate unique ID
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // Add todo
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const category = document.getElementById('categorySelect').value;
+      const priority = document.getElementById('prioritySelect').value;
+      
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+
+      const todo = {
+        id: generateId(),
+        text,
+        category,
+        priority,
+        completed: false,
+        createdAt: new Date().toISOString()
+      };
+
+      todos.unshift(todo);
+      input.value = '';
+      saveTodos();
+      renderTodos();
+      input.focus();
+    }
+
+    // Toggle complete
+    function toggleTodo(id) {
+      todos = todos.map(todo => 
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      );
+      saveTodos();
+      renderTodos();
+    }
+
+    // Delete todo
+    function deleteTodo(id) {
+      todos = todos.filter(todo => todo.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    // Edit todo
+    function editTodo(id) {
+      const todo = todos.find(t => t.id === id);
+      if (!todo) return;
+
+      const newText = prompt('编辑任务:', todo.text);
+      if (newText !== null && newText.trim()) {
+        todo.text = newText.trim();
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    // Filter todos
+    function filterTodos(filter) {
+      currentFilter = filter;
+      
+      // Update button styles
+      ['all', 'active', 'completed'].forEach(f => {
+        const btn = document.getElementById(`filter${f.charAt(0).toUpperCase() + f.slice(1)}`);
+        if (f === filter) {
+          btn.className = 'px-4 py-2 rounded-lg bg-purple-600 text-white font-medium transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg hover:bg-gray-100 font-medium transition';
+        }
+      });
+
+      renderTodos();
+    }
+
+    // Clear completed
+    function clearCompleted() {
+      if (confirm('确定要清除所有已完成的任务吗？')) {
+        todos = todos.filter(todo => !todo.completed);
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    // Update stats
+    function updateStats() {
+      const total = todos.length;
+      const completed = todos.filter(t => t.completed).length;
+      const active = total - completed;
+
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('activeCount').textContent = active;
+      document.getElementById('completedCount').textContent = completed;
+    }
+
+    // Render todos
+    function renderTodos() {
+      const listEl = document.getElementById('todoList');
+      const emptyEl = document.getElementById('emptyState');
+
+      // Filter
+      let filtered = todos;
+      if (currentFilter === 'active') {
+        filtered = todos.filter(t => !t.completed);
+      } else if (currentFilter === 'completed') {
+        filtered = todos.filter(t => t.completed);
+      }
+
+      // Empty state
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      // Render
+      listEl.innerHTML = filtered.map(todo => {
+        const cat = categories[todo.category];
+        const pri = priorities[todo.priority];
+        
+        return `
+          <div class="todo-item p-4 hover:bg-gray-50 ${todo.completed ? 'completed' : ''}">
+            <div class="flex items-center gap-3">
+              <button 
+                onclick="toggleTodo('${todo.id}')"
+                class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${
+                  todo.completed 
+                    ? 'bg-green-500 border-green-500 text-white' 
+                    : 'border-gray-300 hover:border-purple-500'
+                }"
+              >
+                ${todo.completed ? '✓' : ''}
+              </button>
+              
+              <div class="flex-1">
+                <div class="todo-text text-gray-800">${escapeHtml(todo.text)}</div>
+                <div class="flex gap-2 mt-1">
+                  <span class="text-xs px-2 py-0.5 rounded ${cat.color}">${cat.icon} ${todo.category}</span>
+                  <span class="text-xs px-2 py-0.5 bg-gray-100 text-gray-600">${pri.icon} ${pri.label}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="editTodo('${todo.id}')" class="text-gray-400 hover:text-blue-500 transition">
+                  ✏️
+                </button>
+                <button onclick="deleteTodo('${todo.id}')" class="text-gray-400 hover:text-red-500 transition">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initialize
+    updateStats();
+    renderTodos();
+  </script>
+</body>
+</html>

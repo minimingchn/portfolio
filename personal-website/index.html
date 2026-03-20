@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全栈开发者 - 个人简历</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .skill-tag {
+      transition: all 0.3s ease;
+    }
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Hero Section -->
+  <header class="gradient-bg text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <div class="w-32 h-32 bg-white rounded-full mx-auto mb-6 flex items-center justify-center text-6xl">
+        👨‍💻
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">你好，我是开发者</h1>
+      <p class="text-xl md:text-2xl opacity-90 mb-6">全栈开发 | 快速交付 | 高质量代码</p>
+      <p class="text-lg opacity-80 max-w-2xl mx-auto">
+        专注于 Web 应用开发，擅长从 0 到 1 构建完整产品。无论是企业官网、小程序还是 SaaS 系统，都能高效交付。
+      </p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#contact" class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition">
+          联系我
+        </a>
+        <a href="#projects" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-700 transition">
+          查看作品
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Skills Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">技术栈</h2>
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Frontend -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <div class="text-4xl mb-4">🎨</div>
+          <h3 class="text-xl font-semibold mb-4">前端开发</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">React</span>
+            <span class="skill-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">Vue</span>
+            <span class="skill-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">TypeScript</span>
+            <span class="skill-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+            <span class="skill-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">Next.js</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <div class="text-4xl mb-4">⚙️</div>
+          <h3 class="text-xl font-semibold mb-4">后端开发</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Node.js</span>
+            <span class="skill-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Python</span>
+            <span class="skill-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Express</span>
+            <span class="skill-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">RESTful API</span>
+          </div>
+        </div>
+
+        <!-- Database & Others -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <div class="text-4xl mb-4">🗄️</div>
+          <h3 class="text-xl font-semibold mb-4">数据库 & 其他</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">MySQL</span>
+            <span class="skill-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">MongoDB</span>
+            <span class="skill-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">SQLite</span>
+            <span class="skill-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">Git</span>
+            <span class="skill-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">我能做什么</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">🌐</div>
+          <h3 class="font-semibold text-lg mb-2">企业官网/落地页</h3>
+          <p class="text-gray-600">响应式设计，SEO 优化，3-7 天快速交付</p>
+        </div>
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">📱</div>
+          <h3 class="font-semibold text-lg mb-2">微信小程序</h3>
+          <p class="text-gray-600">电商、预约、展示类小程序，1-3 周完成</p>
+        </div>
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">🔧</div>
+          <h3 class="font-semibold text-lg mb-2">数据爬虫/自动化</h3>
+          <p class="text-gray-600">数据采集、自动化脚本，3-5 天交付</p>
+        </div>
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">📊</div>
+          <h3 class="font-semibold text-lg mb-2">管理系统/后台</h3>
+          <p class="text-gray-600">CRM、ERP、数据看板，2-4 周完成</p>
+        </div>
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">🔌</div>
+          <h3 class="font-semibold text-lg mb-2">API 开发/系统集成</h3>
+          <p class="text-gray-600">第三方 API 对接，微服务架构</p>
+        </div>
+        <div class="p-6 border rounded-xl hover:shadow-lg transition">
+          <div class="text-3xl mb-3">🚀</div>
+          <h3 class="font-semibold text-lg mb-2">MVP 快速开发</h3>
+          <p class="text-gray-600">从 0 到 1 构建产品原型，快速验证</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">项目作品</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <!-- Project 1 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div class="h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+            <span class="text-6xl">📝</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">JSON 格式化工具</h3>
+            <p class="text-gray-600 mb-4">在线 JSON 格式化、验证、压缩工具</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">React</span>
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">Tailwind</span>
+            </div>
+            <a href="../json-tool/index.html" class="text-purple-600 hover:underline">在线预览 →</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+            <span class="text-6xl">✅</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">待办事项应用</h3>
+            <p class="text-gray-600 mb-4">完整的 CRUD 待办管理系统</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">React</span>
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">Node.js</span>
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">SQLite</span>
+            </div>
+            <a href="../todo-app/index.html" class="text-purple-600 hover:underline">在线预览 →</a>
+          </div>
+        </div>
+
+        <!-- Project 3 - Placeholder -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div class="h-48 bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center">
+            <span class="text-6xl">🔜</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-semibold text-lg mb-2">更多作品开发中</h3>
+            <p class="text-gray-600 mb-4">持续更新中，敬请期待</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs bg-gray-100 px-2 py-1 rounded">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 gradient-bg text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6">准备好开始合作了吗？</h2>
+      <p class="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+        无论是固定项目还是长期合作，我都期待与你交流。首单优惠，满意再合作！
+      </p>
+      <div class="flex flex-col md:flex-row justify-center gap-4">
+        <div class="bg-white bg-opacity-20 backdrop-blur px-6 py-4 rounded-xl">
+          <div class="text-2xl mb-2">📧</div>
+          <p class="font-semibold">邮箱联系</p>
+          <p class="opacity-80">your.email@example.com</p>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur px-6 py-4 rounded-xl">
+          <div class="text-2xl mb-2">💬</div>
+          <p class="font-semibold">微信联系</p>
+          <p class="opacity-80">your_wechat_id</p>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur px-6 py-4 rounded-xl">
+          <div class="text-2xl mb-2">📱</div>
+          <p class="font-semibold">电话</p>
+          <p class="opacity-80">138-xxxx-xxxx</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p class="opacity-80">© 2026 全栈开发者 | 用代码创造价值</p>
+    </div>
+  </footer>
+</body>
+</html>
